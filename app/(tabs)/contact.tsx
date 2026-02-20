@@ -5,11 +5,10 @@ import {
   TouchableOpacity,
   StyleSheet,
   Linking,
-  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { COLORS, LOGO_URL, PHONE, WHATSAPP_URL, CALL_URL, MAPS_URL, INSTAGRAM, FACEBOOK, WEBSITE_URL } from '../../constants/colors';
+import { COLORS, PHONE, WHATSAPP_URL, CALL_URL, MAPS_URL, INSTAGRAM, FACEBOOK, WEBSITE_URL } from '../../constants/colors';
 
 type ContactCardProps = {
   emoji: string;
@@ -142,11 +141,8 @@ export default function ContactScreen() {
 
         {/* Address block */}
         <View style={styles.addressCard}>
-          <Image
-            source={{ uri: LOGO_URL }}
-            style={styles.addressLogo}
-            resizeMode="contain"
-          />
+          <Text style={styles.addressIcon}>🏛️</Text>
+          <Text style={styles.addressName}>S V Banquet Halls</Text>
           <Text style={styles.addressLine}>Mansoorabad, Hyderabad</Text>
           <Text style={styles.addressLine}>Telangana, India</Text>
           <TouchableOpacity onPress={() => Linking.openURL(MAPS_URL)} style={styles.dirBtn}>
@@ -195,7 +191,8 @@ const styles = StyleSheet.create({
   bigCallSub:       { color: COLORS.card2, fontSize: 12, marginTop: 3 },
 
   addressCard:      { margin: 16, backgroundColor: COLORS.card2, borderRadius: 20, padding: 24, alignItems: 'center', borderWidth: 0.5, borderColor: COLORS.gold3 },
-  addressLogo:      { width: 160, height: 52, marginBottom: 14 },
+  addressIcon:      { fontSize: 36, marginBottom: 10 },
+  addressName:      { color: COLORS.cream, fontSize: 18, fontWeight: '800' },
   addressLine:      { color: COLORS.muted, fontSize: 13, marginTop: 3 },
   dirBtn:           { marginTop: 16, backgroundColor: COLORS.gold, borderRadius: 12, paddingVertical: 11, paddingHorizontal: 24 },
   dirBtnText:       { color: COLORS.card, fontSize: 13, fontWeight: '800' },

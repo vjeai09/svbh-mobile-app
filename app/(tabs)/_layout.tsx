@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router';
-import { View, Text, Image, Platform } from 'react-native';
-import { COLORS, LOGO_URL } from '../../constants/colors';
+import { View, Text, Platform } from 'react-native';
+import { COLORS } from '../../constants/colors';
 
 type TabIconProps = { focused: boolean; emoji: string; label: string };
 
@@ -23,33 +23,11 @@ function TabIcon({ focused, emoji, label }: TabIconProps) {
   );
 }
 
-function HeaderLogo() {
-  return (
-    <View style={{ paddingHorizontal: 16, paddingVertical: 6 }}>
-      <Image
-        source={{ uri: LOGO_URL }}
-        style={{ width: 120, height: 36 }}
-        resizeMode="contain"
-      />
-    </View>
-  );
-}
-
 export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerShown: true,
-        headerStyle: {
-          backgroundColor: COLORS.card,
-          borderBottomColor: COLORS.gold3,
-          borderBottomWidth: 0.5,
-          elevation: 0,
-          shadowOpacity: 0,
-          height: Platform.OS === 'ios' ? 88 : 60,
-        },
-        headerTitle: () => <HeaderLogo />,
-        headerTitleAlign: 'left' as const,
+        headerShown: false,
         tabBarStyle: {
           backgroundColor: COLORS.card,
           borderTopColor: COLORS.gold3,

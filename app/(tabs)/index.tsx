@@ -4,7 +4,6 @@ import {
   ScrollView,
   TouchableOpacity,
   ImageBackground,
-  Image,
   Linking,
   Dimensions,
   StyleSheet,
@@ -12,7 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { COLORS, LOGO_URL, WHATSAPP_URL, CALL_URL } from '../../constants/colors';
+import { COLORS, WHATSAPP_URL, CALL_URL } from '../../constants/colors';
 import { SERVICES } from '../../constants/data';
 
 const { width } = Dimensions.get('window');
@@ -39,12 +38,10 @@ export default function HomeScreen() {
             colors={['rgba(26,8,8,0.2)', 'rgba(26,8,8,0.85)']}
             style={styles.heroGradient}
           >
-            {/* Logo */}
-            <Image
-              source={{ uri: LOGO_URL }}
-              style={styles.logoImage}
-              resizeMode="contain"
-            />
+            {/* Logo Badge */}
+            <View style={styles.logoBadge}>
+              <Text style={styles.logoText}>✦ SVBH ✦</Text>
+            </View>
 
             <Text style={styles.heroTagline}>హైదరాబాద్ అత్యుత్తమ వేదిక</Text>
             <Text style={styles.heroTitle}>Celebrate Life's{'\n'}Sacred Moments</Text>
@@ -158,7 +155,8 @@ const styles = StyleSheet.create({
   container:            { flex: 1, backgroundColor: COLORS.bg },
   hero:                 { width: '100%', height: 480 },
   heroGradient:         { flex: 1, justifyContent: 'flex-end', padding: 24, paddingBottom: 36 },
-  logoImage:            { width: 160, height: 56, marginBottom: 16 },
+  logoBadge:            { alignSelf: 'flex-start', borderColor: COLORS.gold, borderWidth: 1, borderRadius: 6, paddingHorizontal: 12, paddingVertical: 4, marginBottom: 16 },
+  logoText:             { color: COLORS.gold, fontSize: 11, fontWeight: '700', letterSpacing: 4 },
   heroTagline:          { color: COLORS.gold2, fontSize: 13, letterSpacing: 1, marginBottom: 6 },
   heroTitle:            { color: COLORS.cream, fontSize: 32, fontWeight: '800', lineHeight: 40, marginBottom: 8 },
   heroSub:              { color: COLORS.muted, fontSize: 13, marginBottom: 28 },

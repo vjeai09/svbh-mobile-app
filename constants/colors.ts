@@ -14,8 +14,7 @@ export const COLORS = {
   whatsapp:'#25D366',
 } as const;
 
-export const LOGO_URL   = 'https://www.svbanquethalls.com/logo.png';
-export const PHONE      = '+916305333751';
+export const PHONE = '+916305333751';
 export const WHATSAPP_URL = `https://wa.me/${PHONE.replace('+', '')}`;
 export const CALL_URL    = `tel:${PHONE}`;
 export const MAPS_URL    = 'https://www.google.com/maps/place/S+V+Banquet+Halls/@17.3471833,78.564397';
